@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="https://www.google.com/recaptcha/api.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>gallery</title>
+    <link href="assets/style.css" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <h1 id="name">Gallery</h1>    
+        <button id="button2">Back To Main Page</button>
+        
+    </header>
+    <main>
+        <form method="post" id="form1">
+            <label>Fill out the strokes for download link</label>
+            <input placeholder="Name(Not your real)" name="name" required>
+            <input type="number" placeholder="Phone number" name="phone" required>
+            <input type="email" placeholder="Email (not your real)" name="email" required>
+            <input type="submit" value="Submit" id="submit" disabled>
+            <div id="formmessage"></div>
+            <div class="g-recaptcha" data-callback="recaptcha_callback" data-sitekey="6LeXtMksAAAAAMLyyJub8rq_MN0zWTeVtt1KvH9X" style="margin-bottom:1em";></div>
+        </form>
+    </main>
+    <footer>
+        <div id="imagesmade">
+            <p>Images made Remotely🌎</p>
+        </div>
+        <div id="Buttons1">
+            <p>Privacy Policy </p>
+            <p> Terms of Service</p>
+        </div>
+        
+    </footer>
+    <script src="script.js"></script>
+    <script>
+        function recaptcha_callback() {
+            var registerBtn = document.querySelector('#submit');
+            registerBtn.removeAttribute('disabled');
+            registerBtn.style.backgroundColor = "#95c535";
+        }
+    </script>
+</body>
+</html>
